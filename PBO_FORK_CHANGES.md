@@ -87,8 +87,9 @@ these changes by searching for `[PBO]` comments in the source.
 | 72 | `data/mods/pbo/scripts.ts`, `data/mods/pbo/items.ts` | Event forms keep their evolutions | Eviolite works on every event form that can evolve (Bisharp-H5, Chansey-H5, Ursaring-H5 and 73 more): the `init()` clone keeps the base's `evos` and `isNonstandard`, so `nfe` matches the base; Change 63's Chansey-H special case is gone |
 | 73 | `data/mods/pbo/abilities.ts`, `data/mods/pbo/scripts.ts` | Mimikyu-H5 Disguise | Disguise works on Mimikyu-H5 and busts it into the new event form Mimikyu-Busted-H5 (a clone of Mimikyu-Busted, `battleOnly: Mimikyu-H5`); vanilla Mimikyu and Mimikyu-Totem unchanged |
 | 74 | `data/mods/pbo/scripts.ts` | Forced primal weather comes back | When a temporary weather runs out over a map's forced Desolate Land, Primordial Sea or Delta Stream, the forced weather is announced with a bare `-weather` line instead of its `FieldStart` handler, which reads the ability that set it and threw (`Cannot read properties of null (reading 'name')`), ending the battle |
+| 75 | `data/mods/pbo/scripts.ts` | Optional weather lock | Keep forced Volcano sunlight effective through weather moves, switches, Cloud Nine and Air Lock |
 
-**Total: 68 changes across 15 files.**
+**75 changes**
 
 ---
 
@@ -1612,3 +1613,12 @@ forced weathers and forced terrain keep their `FieldStart` event.
 **Tests:** `test/sim/misc/pbo-permanent-weather.js`: forced `desolateland`, `primordialsea` and `deltastream` each come
 back after a five-turn temporary weather, the battle goes on and the return is in the log. PBO
 `ShowdownRunnerTest.forcedPrimalWeatherComesBackAfterATemporaryWeatherRunsOut`.
+
+## Change 75. Locked weather for Volcano
+
+The runner sets `pboLockedWeather` on a field with forced sunlight before the leads enter.
+The PBO mod rejects weather replacement and clearing, and ignores weather suppression on that field.
+An unlocked field still uses the simulator's normal setting and suppression logic and Change 74's restore logic.
+
+The permanent weather suite switches in Cloud Nine, Air Lock, Drizzle, Sand Stream, Snow Warning and Primordial Sea.
+Rain Dance cannot replace the sunlight and Surf fails without damaging the target.
