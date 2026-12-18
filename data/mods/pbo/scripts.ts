@@ -1,3 +1,5 @@
+import { Field } from '../../../sim/field';
+
 // [PBO] Custom mod for PBO battle engine.
 // PBO has levels > 100, so we always include the level in the details string.
 // Vanilla Showdown omits level when level === 100.
@@ -665,8 +667,15 @@ export const Scripts: ModdedBattleScriptsData = {
 	// on the Field at battle start; when a temporary effect ends, the permanent one is restored.
 	field: {
 		inherit: true,
+		setWeather(status, source, sourceEffect) {
+			if ((this as any).pboLockedWeather) return false;
+			return Field.prototype.setWeather.call(this, status, source, sourceEffect);
+		},
+		suppressingWeather() {
+			return !(this as any).pboLockedWeather && Field.prototype.suppressingWeather.call(this);
+		},
 		clearWeather() {
-			if (!this.weather) return false;
+			if (!this.weather || (this as any).pboLockedWeather) return false;
 			const prevWeather = this.getWeather();
 			this.battle.singleEvent('FieldEnd', prevWeather, this.weatherState, this);
 			this.weather = '' as ID;
