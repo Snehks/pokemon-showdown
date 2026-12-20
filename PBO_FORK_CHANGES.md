@@ -88,7 +88,7 @@ these changes by searching for `[PBO]` comments in the source.
 | 73 | `data/mods/pbo/abilities.ts`, `data/mods/pbo/scripts.ts` | Mimikyu-H5 Disguise | Disguise works on Mimikyu-H5 and busts it into the new event form Mimikyu-Busted-H5 (a clone of Mimikyu-Busted, `battleOnly: Mimikyu-H5`); vanilla Mimikyu and Mimikyu-Totem unchanged |
 | 74 | `data/mods/pbo/scripts.ts` | Forced primal weather comes back | When a temporary weather runs out over a map's forced Desolate Land, Primordial Sea or Delta Stream, the forced weather is announced with a bare `-weather` line instead of its `FieldStart` handler, which reads the ability that set it and threw (`Cannot read properties of null (reading 'name')`), ending the battle |
 | 75 | `data/mods/pbo/scripts.ts` | Optional weather lock | Keep forced Volcano sunlight effective through weather moves, switches, Cloud Nine and Air Lock |
-| 76 | `data/mods/pbo/scripts.ts`, `data/mods/pbo/abilities.ts` | Christmas 2026 | Register 18 C5 forms and the battle-only Eiscue-Noice-C5. Ice Face keeps the costume when it breaks and when snow restores it. |
+| 76 | `data/mods/pbo/scripts.ts`, `data/mods/pbo/abilities.ts` | Christmas 2026 | Register 22 C5 forms and the battle-only Eiscue-Noice-C5. Ice Face keeps the costume when it breaks and when snow restores it. |
 
 **75 changes**
 

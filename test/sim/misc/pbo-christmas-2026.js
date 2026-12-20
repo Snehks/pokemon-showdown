@@ -10,6 +10,7 @@ describe('PBO Christmas 2026', () => {
 		'garganacl', 'keldeo', 'entei', 'sneasler', 'conkeldurr',
 		'chienpao', 'alcremie', 'xatu', 'eiscue', 'hoopaunbound',
 		'hoopa', 'maushold', 'slurpuff', 'eiscuenoice',
+		'excadrill', 'bronzong', 'basculegion', 'tinkaton',
 	];
 	for (const id of bases) {
 		it(`${id}c5 has the base form's battle data`, () => {

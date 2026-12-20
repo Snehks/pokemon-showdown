@@ -508,6 +508,10 @@ export const PBO_EVENT_FORMS: [string, string, string, string][] = [
 	["mausholdc5", "maushold", "Maushold-C5", "C5"],
 	["slurpuffc5", "slurpuff", "Slurpuff-C5", "C5"],
 	["eiscuenoicec5", "eiscuenoice", "Eiscue-Noice-C5", "C5"],
+	["excadrillc5", "excadrill", "Excadrill-C5", "C5"],
+	["bronzongc5", "bronzong", "Bronzong-C5", "C5"],
+	["basculegionc5", "basculegion", "Basculegion-C5", "C5"],
+	["tinkatonc5", "tinkaton", "Tinkaton-C5", "C5"],
 ];
 
 /** Weathers whose own start handlers expect the ability that set them (Desolate Land, Primordial Sea, Delta Stream). */
