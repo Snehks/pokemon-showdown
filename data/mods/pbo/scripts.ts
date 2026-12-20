@@ -488,6 +488,26 @@ export const PBO_EVENT_FORMS: [string, string, string, string][] = [
 	["mewtwoh5", "mewtwo", "Mewtwo-H5", "H5"],
 	["mewtwomegaxh5", "mewtwomegax", "Mewtwo-MegaX-H5", "H5"],
 	["mewtwomegayh5", "mewtwomegay", "Mewtwo-MegaY-H5", "H5"],
+	// Christmas 2026 (C5) event forms
+	["keldeoresolutec5", "keldeoresolute", "Keldeo-Resolute-C5", "C5"],
+	["kyuremc5", "kyurem", "Kyurem-C5", "C5"],
+	["baxcaliburc5", "baxcalibur", "Baxcalibur-C5", "C5"],
+	["avaluggc5", "avalugg", "Avalugg-C5", "C5"],
+	["braviaryhisuic5", "braviaryhisui", "Braviary-Hisui-C5", "C5"],
+	["garganaclc5", "garganacl", "Garganacl-C5", "C5"],
+	["keldeoc5", "keldeo", "Keldeo-C5", "C5"],
+	["enteic5", "entei", "Entei-C5", "C5"],
+	["sneaslerc5", "sneasler", "Sneasler-C5", "C5"],
+	["conkeldurrc5", "conkeldurr", "Conkeldurr-C5", "C5"],
+	["chienpaoc5", "chienpao", "Chien-Pao-C5", "C5"],
+	["alcremiec5", "alcremie", "Alcremie-C5", "C5"],
+	["xatuc5", "xatu", "Xatu-C5", "C5"],
+	["eiscuec5", "eiscue", "Eiscue-C5", "C5"],
+	["hoopaunboundc5", "hoopaunbound", "Hoopa-Unbound-C5", "C5"],
+	["hoopac5", "hoopa", "Hoopa-C5", "C5"],
+	["mausholdc5", "maushold", "Maushold-C5", "C5"],
+	["slurpuffc5", "slurpuff", "Slurpuff-C5", "C5"],
+	["eiscuenoicec5", "eiscuenoice", "Eiscue-Noice-C5", "C5"],
 ];
 
 /** Weathers whose own start handlers expect the ability that set them (Desolate Land, Primordial Sea, Delta Stream). */
