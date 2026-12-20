@@ -10,7 +10,66 @@ const PBO_DISGUISE_FORMS: { [speciesid: string]: string } = {
 	mimikyuh5: 'Mimikyu-Busted-H5',
 };
 
+const PBO_ICE_FACE_BROKEN: { [speciesid: string]: string } = {
+	eiscue: 'Eiscue-Noice',
+	eiscuec5: 'Eiscue-Noice-C5',
+};
+const PBO_ICE_FACE_RESTORED: { [speciesid: string]: string } = {
+	eiscuenoice: 'Eiscue',
+	eiscuenoicec5: 'Eiscue-C5',
+};
+
 export const Abilities: import('../../../sim/dex-abilities').ModdedAbilityDataTable = {
+	// [PBO] Preserve Christmas Eiscue through both Ice Face transitions.
+	iceface: {
+		inherit: true,
+		onStart(pokemon) {
+			if (this.field.isWeather(['hail', 'snowscape']) && PBO_ICE_FACE_RESTORED[pokemon.species.id]) {
+				this.add('-activate', pokemon, 'ability: Ice Face');
+				this.effectState.busted = false;
+				pokemon.formeChange(PBO_ICE_FACE_RESTORED[pokemon.species.id], this.effect, true);
+			}
+		},
+		onDamage(damage, target, source, effect) {
+			if (effect?.effectType === 'Move' && effect.category === 'Physical' && PBO_ICE_FACE_BROKEN[target.species.id]) {
+				this.add('-activate', target, 'ability: Ice Face');
+				this.effectState.busted = true;
+				return 0;
+			}
+		},
+		onCriticalHit(target, type, move) {
+			if (!target) return;
+			if (move.category !== 'Physical' || !PBO_ICE_FACE_BROKEN[target.species.id]) return;
+			if (target.volatiles['substitute'] && !(move.flags['bypasssub'] || move.infiltrates)) return;
+			if (!target.runImmunity(move)) return;
+			return false;
+		},
+		onEffectiveness(typeMod, target, type, move) {
+			if (!target) return;
+			if (move.category !== 'Physical' || !PBO_ICE_FACE_BROKEN[target.species.id]) return;
+
+			const hitSub = target.volatiles['substitute'] && !move.flags['bypasssub'] && !(move.infiltrates && this.gen >= 6);
+			if (hitSub) return;
+
+			if (!target.runImmunity(move)) return;
+			return 0;
+		},
+		onUpdate(pokemon) {
+			if (PBO_ICE_FACE_BROKEN[pokemon.species.id] && this.effectState.busted) {
+				pokemon.formeChange(PBO_ICE_FACE_BROKEN[pokemon.species.id], this.effect, true);
+			}
+		},
+		onWeatherChange(pokemon, source, sourceEffect) {
+			// snow/hail resuming because Cloud Nine/Air Lock ended does not trigger Ice Face
+			if ((sourceEffect as Ability)?.suppressWeather) return;
+			if (!pokemon.hp) return;
+			if (this.field.isWeather(['hail', 'snowscape']) && PBO_ICE_FACE_RESTORED[pokemon.species.id]) {
+				this.add('-activate', pokemon, 'ability: Ice Face');
+				this.effectState.busted = false;
+				pokemon.formeChange(PBO_ICE_FACE_RESTORED[pokemon.species.id], this.effect, true);
+			}
+		},
+	},
 	// [PBO] Disguise works for Mimikyu-H5 too and busts it into Mimikyu-Busted-H5.
 	// Vanilla only checks the species ids mimikyu / mimikyutotem.
 	disguise: {
