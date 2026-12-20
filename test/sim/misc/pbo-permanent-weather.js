@@ -12,6 +12,27 @@ describe('PBO Permanent Weather', () => {
 		battle.destroy();
 	});
 
+	for (const ability of ['cloudnine', 'airlock', 'drizzle', 'sandstream', 'snowwarning', 'primordialsea']) {
+		it(`keeps locked sunlight effective when ${ability} switches in`, () => {
+			battle = common.createBattle({ formatid: FORMAT }, [
+				[{ species: 'Golduck', ability: 'damp', moves: ['splash'] },
+					{ species: 'Golduck', ability, moves: ['raindance', 'surf'] }],
+				[{ species: 'Camerupt', ability: 'solidrock', moves: ['splash'] }],
+			]);
+			const field = battle.field;
+			field.weather = field.pboPermaWeather = 'desolateland';
+			field.weatherState = battle.initEffectState({ id: field.weather, duration: 0 });
+			field.pboLockedWeather = true;
+			const target = battle.p2.active[0];
+			battle.makeChoices('switch 2', 'move splash');
+			battle.makeChoices('move raindance', 'move splash');
+			battle.makeChoices('move surf', 'move splash');
+			assert.equal(target.hp, target.maxhp);
+			assert(battle.log.some(line => line.includes('|-fail|') && line.includes('Desolate Land')));
+			assert.equal(field.clearWeather(), false);
+		});
+	}
+
 	it('should persist permanent weather across turns', () => {
 		battle = common.createBattle({ formatid: FORMAT }, [
 			[{ species: 'Pikachu', ability: 'static', moves: ['thunderbolt'] }],

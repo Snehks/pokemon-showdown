@@ -22,6 +22,7 @@ __export(scripts_exports, {
   Scripts: () => Scripts
 });
 module.exports = __toCommonJS(scripts_exports);
+var import_field = require("../../../sim/field");
 const PBO_EVENT_FORMS = [
   ["abomasnowc", "abomasnow", "Abomasnow-C", "C"],
   ["absolh", "absol", "Absol-H", "H"],
@@ -661,8 +662,15 @@ const Scripts = {
   // on the Field at battle start; when a temporary effect ends, the permanent one is restored.
   field: {
     inherit: true,
+    setWeather(status, source, sourceEffect) {
+      if (this.pboLockedWeather) return false;
+      return import_field.Field.prototype.setWeather.call(this, status, source, sourceEffect);
+    },
+    suppressingWeather() {
+      return !this.pboLockedWeather && import_field.Field.prototype.suppressingWeather.call(this);
+    },
     clearWeather() {
-      if (!this.weather) return false;
+      if (!this.weather || this.pboLockedWeather) return false;
       const prevWeather = this.getWeather();
       this.battle.singleEvent("FieldEnd", prevWeather, this.weatherState, this);
       this.weather = "";
