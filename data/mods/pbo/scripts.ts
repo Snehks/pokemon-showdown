@@ -522,6 +522,14 @@ export const Scripts: ModdedBattleScriptsData = {
 	// [PBO] Register all cosmetic event forms as clones of their base species.
 	// Runs after parent data is loaded, so all base species entries are available.
 	init() {
+		// Gigantamax forms (and Eternamax) have no weight in the data: vanilla never weighs them. PBO battles them as
+		// Pokemon of their own, so they weigh what their base species does. Before the event forms, which copy a base.
+		for (const id in this.data.Pokedex) {
+			const species = this.data.Pokedex[id];
+			if (species.weightkg !== 0 || !species.baseSpecies) continue;
+			const weightkg = this.data.Pokedex[this.toID(species.baseSpecies)]?.weightkg;
+			if (weightkg) this.data.Pokedex[id] = { ...species, weightkg };
+		}
 		for (const [eventId, baseId, displayName, forme] of PBO_EVENT_FORMS) {
 			const baseData = this.data.Pokedex[baseId];
 			if (!baseData) continue;

@@ -89,8 +89,9 @@ these changes by searching for `[PBO]` comments in the source.
 | 74 | `data/mods/pbo/scripts.ts` | Forced primal weather comes back | When a temporary weather runs out over a map's forced Desolate Land, Primordial Sea or Delta Stream, the forced weather is announced with a bare `-weather` line instead of its `FieldStart` handler, which reads the ability that set it and threw (`Cannot read properties of null (reading 'name')`), ending the battle |
 | 75 | `data/mods/pbo/scripts.ts` | Optional weather lock | Keep forced Volcano sunlight effective through weather moves, switches, Cloud Nine and Air Lock |
 | 76 | `data/mods/pbo/scripts.ts`, `data/mods/pbo/abilities.ts` | Christmas 2026 | Register 22 C5 forms and the battle-only Eiscue-Noice-C5. Ice Face keeps the costume when it breaks and when snow restores it. |
+| 77 | `data/mods/pbo/scripts.ts` | Gigantamax forms weigh something | Gigantamax forms and Eternamax have weight 0 in the data; each takes its base species' weight, so Low Kick, Grass Knot, Heavy Slam and Heat Crash read it |
 
-**75 changes**
+**77 changes**
 
 ---
 
@@ -1623,3 +1624,12 @@ An unlocked field still uses the simulator's normal setting and suppression logi
 
 The permanent weather suite switches in Cloud Nine, Air Lock, Drizzle, Sand Stream, Snow Warning and Primordial Sea.
 Rain Dance cannot replace the sunlight and Surf fails without damaging the target.
+
+## Change 77: Gigantamax forms weigh something (data/mods/pbo/scripts.ts)
+
+**What it does:** Tester report (2026-12-26): Low Kick on a G-Max Snorlax did 20 power. The Pokedex data gives every
+Gigantamax form, and Eternamax, `weightkg: 0`: vanilla never weighs them, since a Dynamaxed target makes weight moves
+fail. PBO battles these forms as Pokemon of their own. `init()` now gives each species with weight 0 its base species'
+weight (Snorlax-Gmax 460 kg, Low Kick 120 power), before the event forms are cloned from their bases.
+
+**Tests:** `test/sim/misc/pbo-gmax-weight.js`.

@@ -531,6 +531,12 @@ const Scripts = {
   // [PBO] Register all cosmetic event forms as clones of their base species.
   // Runs after parent data is loaded, so all base species entries are available.
   init() {
+    for (const id in this.data.Pokedex) {
+      const species = this.data.Pokedex[id];
+      if (species.weightkg !== 0 || !species.baseSpecies) continue;
+      const weightkg = this.data.Pokedex[this.toID(species.baseSpecies)]?.weightkg;
+      if (weightkg) this.data.Pokedex[id] = { ...species, weightkg };
+    }
     for (const [eventId, baseId, displayName, forme] of PBO_EVENT_FORMS) {
       const baseData = this.data.Pokedex[baseId];
       if (!baseData) continue;
